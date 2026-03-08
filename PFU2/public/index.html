@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <title>Meteo App - Full CRUD</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Alertes Meteorològiques</h1>
+
+    <section class="form-container">
+        <h2 id="form-title">Nova Alerta</h2>
+        <form id="formulari-alerta">
+            <input type="hidden" id="edit-id">
+            
+            <input type="text" id="tipus" placeholder="Tipus (Vent, Pluja...)" required>
+            <input type="text" id="area" placeholder="Àrea (Costa Brava, Pirineu...)" required>
+            
+            <select id="nivell">
+                <option value="Groc">Groc</option>
+                <option value="Taronja">Taronja</option>
+                <option value="Vermell">Vermell</option>
+            </select>
+            
+            <textarea id="descripcio" placeholder="Descripció de l'alerta..."></textarea>
+            
+            <button type="submit" id="btn-submit">Afegir Alerta</button>
+            <button type="button" id="btn-cancel" style="display:none;" onclick="cancelarEdicio()">Cancel·lar</button>
+        </form>
+    </section>
+
+    <div id="llista-alertes"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

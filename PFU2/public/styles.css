@@ -1,0 +1,183 @@
+/* public/styles.css - Tema Oscuro y Azul Neon */
+
+/* --- Variables Globales --- */
+:root {
+    --bg-main: #121212;          /* Fondo principal muy oscuro */
+    --bg-card: #1e1e1e;          /* Fondo de tarjetas y formulario slightly lighter */
+    --text-main: #e0e0e0;        /* Texto principal gris muy claro */
+    --text-muted: #a0a0a0;       /* Texto secundario/desactivado */
+    --border-color: #333333;      /* Color de bordes sutil */
+    
+    --neon-blue: #00e5ff;        /* Azul neón principal para acentos */
+    --dark-blue: #0077c2;        /* Azul oscuro para estados hover y botones */
+    --accent-glow: 0 0 10px rgba(0, 229, 255, 0.6); /* Brillo neón azul */
+    
+    /* Colores para niveles de alerta (ajustados para fondo oscuro) */
+    --level-yellow: #ffd600;
+    --level-orange: #ff9100;
+    --level-red: #ff3d00;
+}
+
+/* --- Estilos Base --- */
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 15px;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: var(--neon-blue);
+    text-shadow: var(--accent-glow);
+    font-weight: 600;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* --- Sección del Formulario --- */
+.form-container {
+    background-color: var(--bg-card);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    margin-bottom: 30px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    background-color: #2c2c2c; /* Fondo de inputs slightly lighter than cards */
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--neon-blue);
+    box-shadow: var(--accent-glow);
+}
+
+/* Placeholder text */
+::placeholder {
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+/* --- Botones --- */
+button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+/* Botón principal (Afegir/Actualitzar Alerta) */
+#btn-submit {
+    background-color: var(--dark-blue);
+    color: white;
+}
+
+#btn-submit:hover {
+    background-color: #008be5;
+    transform: translateY(-1px);
+}
+
+#btn-submit:active {
+    transform: translateY(1px);
+}
+
+/* Botón de Cancelar */
+#btn-cancel {
+    background-color: #424242; /* Gris oscuro neutro */
+    color: white;
+    margin-left: 10px;
+}
+
+#btn-cancel:hover {
+    background-color: #5a5a5a;
+}
+
+/* Botones dentro de las tarjetas */
+.btn-edit {
+    background-color: #333333; /* Muy oscuro por defecto */
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+}
+
+.btn-edit:hover {
+    background-color: var(--bg-main);
+    color: var(--neon-blue);
+    border-color: var(--neon-blue);
+    box-shadow: var(--accent-glow);
+}
+
+.btn-delete {
+    background-color: transparent; /* Fondo transparente */
+    color: #ef5350; /* Rojo suave para borrar */
+    border: 1px solid transparent;
+}
+
+.btn-delete:hover {
+    background-color: rgba(239, 83, 80, 0.1); /* Ligero fondo rojo */
+    border-color: #ef5350;
+}
+
+/* --- Tarjetas de Alerta --- */
+.alerta-card {
+    background-color: var(--bg-card);
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    border-left: 8px solid #ccc; /* Bordes de color sutil */
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.alerta-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Colores de borde izquierdo segun nivel */
+.alerta-card.groc { border-left-color: var(--level-yellow); }
+.alerta-card.taronja { border-left-color: var(--level-orange); }
+.alerta-card.vermell { border-left-color: var(--level-red); }
+
+/* Texto de la tarjeta */
+.alerta-card h3 {
+    margin-top: 0;
+    font-size: 1.3rem;
+}
+
+.alerta-card p {
+    margin: 5px 0;
+    color: var(--text-muted);
+}
+
+.alerta-card p strong {
+    color: var(--text-main);
+}
+
+/* Contenedor de botones de acción */
+.accions {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-start;
+}
